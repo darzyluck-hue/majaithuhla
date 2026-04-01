@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ambitious Entertainment - Shop</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #000;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+    .shop-title {
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 3rem;
+      color: #ff9900;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      padding: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .product-card {
+      background: #111;
+      border-radius: 12px;
+      overflow: hidden;
+      text-align: center;
+      padding: 15px;
+      transition: transform 0.3s;
+    }
+    .product-card:hover {
+      transform: translateY(-10px);
+    }
+    .product-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .product-name {
+      margin: 15px 0 8px;
+      font-size: 1.2rem;
+    }
+    .product-price {
+      color: #ff9900;
+      font-size: 1.4rem;
+      margin-bottom: 15px;
+    }
+    .add-btn {
+      background: #ff9900;
+      color: #000;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: bold;
+      width: 100%;
+      transition: 0.3s;
+    }
+    .add-btn:hover {
+      background: #fff;
+    }
+  </style>
+</head>
+</head>
+<body>
+
+  <!-- SHOP TITLE -->
+  <h1 class="shop-title">SHOP NOW</h1>
+
+  <!-- PRODUCT GRID -->
+  <div class="product-grid">
+
+    <!-- PRODUCT 1 -->
+    <div class="product-card">
+      <img src="earrings.jpeg" alt="Earrings">
+      <div class="product-name">Diamond Earrings</div>
+      <div class="product-price">P10,000.00</div>
+      <button class="add-btn" onclick="goToCart()">Add to Cart</button>
+    </div>
+
+    <!-- PRODUCT 2 -->
+    <div class="product-card">
+      <img src="daw.jpeg.jpg" alt="Watch">   <!-- fixed path, put images in same folder -->
+      <div class="product-name">Luxury Wrist Watch</div>
+      <div class="product-price">P60,000.00</div>
+      <button class="add-btn" onclick="goToCart()">Add to Cart</button>
+    </div>
+
+    <!-- PRODUCT 3 -->
+    <div class="product-card">
+      <img src="ring.jpeg.jpeg" alt="Ring">
+      <div class="product-name">Iced Out Ring</div>
+      <div class="product-price">P25,000.00</div>
+      <button class="add-btn" onclick="goToCart()">Add to Cart</button>
+    </div>
+
+    <!-- PRODUCT 4 -->
+    <div class="product-card">
+      <img src="fac.jpeg.jpg" alt="Bracelet">
+      <div class="product-name">Diamond Bracelet</div>
+      <div class="product-price">P35,000.00</div>
+      <button class="add-btn" onclick="goToCart()">Add to Cart</button>
+    </div>
+
+    <!-- Add as many products as you want following the same pattern -->
+
+  </div>
+
+  <script>
+    // Option 1: Redirect to a real cart page (recommended)
+    function goToCart() {
+      // Change "cart.html" to whatever your cart page is called
+      window.location.href = "cart.html";
+    }
+
+    // Option 2: If you don't have a cart page yet, show a nice message
+    /*
+    function goToCart() {
+      alert("Item added to cart! 🎉\n(You will be redirected when the cart page is ready)");
+      // You can later change the alert to actually add items to localStorage
+    }
+    */
+  </script>
+
+</body>
+</html>

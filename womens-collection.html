@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women's Collection - ICECUBE</title>
+
+    <style>
+        body {
+            background: #000;
+            color: #fff;
+            margin: 0;
+            font-family: 'Arial Black', sans-serif;
+        }
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 20px;
+            background: #000;
+            box-shadow: 0 2px 10px rgba(0,191,255,0.3);
+        }
+        .nav-button {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 15px;
+        }
+        .nav-button:hover { color: #00bfff; }
+        .logo {
+            font-weight: bold;
+            background: linear-gradient(45deg,#00bfff,#1e90ff);
+            color: #000;
+            padding: 10px 15px;
+            border-radius: 6px;
+        }
+        .collection-title {
+            text-align: center;
+            font-size: 50px;
+            margin-top: 40px;
+            background: linear-gradient(to right, #00bfff, #1e90ff);
+            -webkit-background-clip: text;
+            color: transparent;
+            text-transform: uppercase;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+            gap: 30px;
+            max-width: 1300px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+        .item {
+            background: #111;
+            border-radius: 15px;
+            padding-bottom: 20px;
+            overflow: hidden;
+            transition: .3s;
+        }
+        .item:hover { transform: scale(1.05); }
+        .item img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+        .item h3 { text-align: center; margin: 15px 0; }
+        .item p { text-align: center; color: #00bfff; font-size: 18px; }
+        .add-btn {
+            display: block;
+            width: 70%;
+            margin: 15px auto 0;
+            padding: 10px;
+            background: #00bfff;
+            color: #000;
+            font-weight: bold;
+            border-radius: 5px;
+            text-align: center;
+            cursor: pointer;
+        }
+        .add-btn:hover { background: #1e90ff; }
+    </style>
+
+    <script>
+        function addToCart(name, price, img) {
+            let cart = JSON.parse(localStorage.getItem('icecubeCart')||'[]');
+            cart.push({name,price,img});
+            localStorage.setItem('icecubeCart',JSON.stringify(cart));
+            location.href = "cart.html";
+        }
+    </script>
+
+</head>
+
+<body>
+
+<header class="nav">
+    <div class="logo">ICECUBE</div>
+    <div>
+        <a href="index.html" class="nav-button">Home</a>
+        <a href="shop.html" class="nav-button">Shop</a>
+        <a href="mens-collection.html" class="nav-button">Men</a>
+        <a href="cart.html" class="nav-button">Cart</a>
+    </div>
+</header>
+
+<h1 class="collection-title">Women's Collection</h1>
+
+<div class="grid">
+
+    <!-- EARRINGS -->
+    <div class="item">
+        <img src="E:\icebox\earrings.jpeg.jpeg">
+        <h3>Diamond Earrings</h3>
+        <p>P180,000</p>
+        <div class="add-btn" onclick="addToCart('Diamond Earrings','P180,000','earrings.jpeg.jpeg')">Add to Cart</div>
+    </div>
+
+    <!-- WOMEN NECKLACE -->
+    <div class="item">
+        <img src="E:\icebox\necklace.jpeg.jpeg">
+        <h3>Women's Diamond Necklace</h3>
+        <p>P250,000</p>
+        <div class="add-btn" onclick="addToCart('Women Diamond Necklace','P250,000','wn1.jpg')">Add to Cart</div>
+    </div>
+
+    <!-- WOMEN BRACELET -->
+    <div class="item">
+        <img src="E:\icebox\fac.jpeg.jpg"
+        <h3>Women's Iced Bracelet</h3>
+        <p>P300,000</p>
+        <div class="add-btn" onclick="addToCart('Women Iced Bracelet','P300,000','wb1.jpg')">Add to Cart</div>
+    </div>
+
+    <!-- WOMEN RING -->
+    <div class="item">
+        <img src="E:\icebox\r.jpeg.jpeg">
+        <h3>Diamond Ring</h3>
+        <p>P150,000</p>
+        <div class="add-btn" onclick="addToCart('Women Diamond Ring','P150,000','wr1.jpg')">Add to Cart</div>
+    </div>
+
+</div>
+
+</body>
+</html>

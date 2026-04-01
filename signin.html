@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICECUBE - Sign In</title>
+    <style>
+        /* Embedded CSS for Authentic ICECUBE Theme - Dark, Luxurious Black Background */
+        html, body {
+            background-color: #000 !important;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial Black', Arial, sans-serif; /* Bold, premium feel */
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        .nav {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            background-color: #000;
+            padding: 10px 20px;
+            box-sizing: border-box;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(0, 191, 255, 0.3); /* Subtle blue glow for luxury */
+        }
+        .nav-left {
+            display: flex;
+            align-items: center;
+        }
+        .nav-button {
+            margin: 0 10px;
+            padding: 8px 12px;
+            background-color: transparent;
+            color: #fff;
+            border: none;
+            font-size: 16px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        .nav-button.active {
+            color: #00bfff;
+            border-bottom: 2px solid #00bfff;
+        }
+        .nav-button:hover {
+            color: #00bfff; /* Blue hover for authenticity */
+        }
+        .shop-badge {
+            position: relative;
+        }
+        .badge {
+            position: absolute;
+            top: -5px;
+            right: -10px;
+            background-color: #ff0000;
+            color: #fff;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .logo {
+            width: 100px;
+            height: 40px;
+            background: linear-gradient(45deg, #00bfff, #1e90ff); /* Icy blue gradient for ICECUBE vibe */
+            margin: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+            color: #000;
+            border-radius: 5px;
+            text-shadow: 0 1px 2px rgba(255,255,255,0.5); /* Subtle shine */
+        }
+        .nav-right {
+            display: flex;
+            align-items: center;
+        }
+        .icon {
+            width: 24px;
+            height: 24px;
+            background-color: #fff;
+            margin: 0 10px;
+            border-radius: 50%;
+            display: inline-block;
+            position: relative;
+            text-decoration: none;
+            transition: box-shadow 0.3s ease;
+        }
+        .icon:hover {
+            box-shadow: 0 0 10px #00bfff; /* Glowing effect on hover */
+        }
+        .search-icon::before {
+            content: "🔍";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .cart-icon::before {
+            content: "🛒";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .signin-main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+            background-color: #000; /* Ensure full black background */
+        }
+        .signin-container {
+            background-color: #111;
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+            border: 1px solid rgba(0,191,255,0.2); /* Subtle blue border for luxury */
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5); /* Deep shadows for depth */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .signin-container:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0,191,255,0.3); /* Glowing hover effect */
+        }
+        .signin-container h1 {
+            margin-bottom: 30px;
+            color: #fff;
+            font-size: 36px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 4px rgba(0,191,255,0.5); /* Blue glow for title */
+        }
+        .signin-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .signin-form input {
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            background-color: #333;
+            color: #fff;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+        .signin-form input:focus {
+            outline: none;
+            background-color: #444;
+            box-shadow: 0 0 10px rgba(0,191,255,0.3); /* Blue focus glow */
+        }
+        .signin-form input::placeholder {
+            color: #ccc;
+        }
+        .signin-form button {
+            padding: 12px;
+            background-color: #00bfff;
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+        .signin-form button:hover {
+            background-color: #1e90ff;
+            transform: scale(1.02);
+        }
+        .signin-container p {
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+        .social-signup {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        .social-signup .social-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #fff;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+        .social-signup .social-icon:hover {
+            background-color: #00bfff;
+            transform: scale(1.1);
+        }
+        .twitter { background-color: #1da1f2; } /* Twitter blue */
+        .twitter:hover { background-color: #0d8bd9; }
+        .facebook { background-color: #1877f2; } /* Facebook blue */
+        .facebook:hover { background-color: #0e5a9f; }
+        .google { background-color: #db4437; } /* Google red */
+        .google:hover { background-color: #c23321; }
+        .tiktok { background-color: #000; border: 1px solid #fff; color: #fff; } /* TikTok black */
+        .tiktok:hover { background-color: #00bfff; }
+        .footer {
+            margin-top: auto;
+            background-color: #111;
+            width: 100%;
+            border-top: 1px solid #333;
+        }
+        .footer-main {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+        }
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        .footer-section li {
+            margin-bottom: 10px;
+        }
+        .footer-section a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .footer-section a:hover {
+            color: #00bfff;
+        }
+        .copyright {
+            text-align: right;
+        }
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            border-top: 1px solid #333;
+        }
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+        .footer-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .footer-links a:hover {
+            color: #00bfff;
+        }
+        .social-icons {
+            display: flex;
+            gap: 10px;
+        }
+        .social-icon {
+            width: 30px;
+            height: 30px;
+            background-color: #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: #fff;
+            transition: background-color 0.3s ease;
+        }
+        .social-icon:hover {
+            background-color: #00bfff;
+        }
+        .subscribe {
+            background-color: #00bfff;
+            color: #000;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+        .subscribe:hover {
+            background-color: #1e90ff;
+        }
+    </style>
+</head>
+<body>
+    <header class="nav">
+        <div class="nav-left">
+            <div class="logo">ICECUBE</div>
+            <a href="index.html" class="nav-button">Home</a>
+            <a href="shop.html" class="nav-button shop-badge">Shop <span class="badge">1</span></a>
+        </div>
+        <div class="nav-right">
+            <div class="icon search-icon"></div>
+            <a href="signin.html" class="nav-button active">Sign In</a>
+            <a href="cart.html" class="icon cart-icon"></a>
+        </div>
+    </header>
+  
+    <main class="signin-main">
+        <div class="signin-container">
+            <h1>SIGN IN</h1>
+            <form class="signin-form">
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit">Sign In</button>
+            </form>
+            <p>Or sign up with:</p>
+            <div class="social-signup">
+                <a href="#"><div class="social-icon twitter">𝕏</div></a>
+                <a href="#"><div class="social-icon facebook">f</div></a>
+                <a href="#"><div class="social-icon google">G+</div></a>
+                <a href="#"><div class="social-icon tiktok">♬</div></a>
+            </div>
+        </div>
+    </main>
+  
+    <footer class="footer">
+        <div class="footer-main">
+            <div class="footer-section">
+                <h3>ABOUT US</h3>
+                <ul>
+                    <li><a href="#">Help & Support</a></li>
+                    <li><a href="#">Privacy</a></li>
+                    <li><a href="#">Terms</a></li>
+                    <li><a href="#">Cookie Choice</a></li>
+                </ul>
+            </div>
+            <div class="footer-section copyright">
+                <p>&copy; 2025 ICECUBE</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-links">
+                <a href="#">Help & Support</a>
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Cookie Choice</a>
+            </div>
+            <div class="social-icons">
+                <a href="#"><div class="social-icon tiktok">♬</div></a>
+                <a href="#"><div class="social-icon facebook">f</div></a>
+                <a href="#"><div class="social-icon instagram">📷</div></a>
+                <a href="#"><div class="social-icon linkedin">in</div></a>
+                <a href="#"><div class="social-icon pinterest">P</div></a>
+            </div>
+            <a href="#" class="subscribe">Subscribe</a>
+        </div>
+    </footer>
+</body>
+</html>
